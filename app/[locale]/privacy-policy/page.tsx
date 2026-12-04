@@ -15,6 +15,7 @@ type Props = { params: { locale: string } };
 export function generateMetadata({ params }: Props): Metadata {
   if (!isLocale(params.locale)) return {};
   return buildMetadata({
+    updatedDate: "2026-12-04",
     title: "Privacy Policy",
     description:
       "Privacy Policy for EcoScienceHub, including data controller details, processing purposes, collected data, cookies, analytics, and GDPR rights.",
@@ -48,10 +49,33 @@ export default function PrivacyPolicyPage({ params }: Props) {
             related services.
           </p>
           <p className="mt-4 text-sm text-ink-subtle">
-            Last updated: May 2, 2026
+            Last updated: December 4, 2026
           </p>
 
           <div className="prose-article mt-12">
+            <h2>Optional WebmasterID measurement</h2>
+            <p>
+              WebmasterID loads only after you explicitly allow analytics in this
+              site’s existing privacy choices. It measures page visits,
+              interactions and visible active-time intervals. DNT and Global
+              Privacy Control disable collection. Reopen privacy choices using
+              the persistent button at the bottom of every page to withdraw.
+              Withdrawal disables collection, clears the analytics identifiers
+              and pending delivery, and reloads the document.
+            </p>
+            <p>
+              Necessary choices remain on this origin for up to 180 days in
+              ecosciencehub.cookie-consent.v1 and, after analytics has been
+              enabled, wmid:consent:v1:wm_2e43kf5u8ntbtlvn. They are shared
+              across this site’s languages and are not copied to other domains.
+              Only after consent, WebmasterID uses wmid:av:v1 in localStorage,
+              wmid:as:v1 and wmid:as:last:v1 in sessionStorage, and may use
+              wmid_pending_conversions_v1 for pending browser conversion delivery.
+              This integration does not set advertising cookies. Compatible SDK
+              updates arrive centrally on later document loads, subject to caching.
+              Data already received is not erased by changing this browser choice.
+            </p>
+
             <h2>Data Controller</h2>
             <p>
               The data controller for EcoScienceHub is HELPERG LLC. Contact:

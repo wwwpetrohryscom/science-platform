@@ -2,7 +2,7 @@ export type ConsentState = {
   necessary: true;
   analytics: boolean;
   decidedAt: string;
-  version: 1;
+  version: 2;
 };
 
 export const CONSENT_STORAGE_KEY = "ecosciencehub.cookie-consent.v1";
@@ -18,7 +18,7 @@ export function createConsentState(analytics: boolean): ConsentState {
     necessary: true,
     analytics,
     decidedAt: new Date().toISOString(),
-    version: 1,
+    version: 2,
   };
 }
 
@@ -30,8 +30,10 @@ export function readConsent(): ConsentState | null {
     if (!raw) return null;
 
     const parsed = JSON.parse(raw) as Partial<ConsentState>;
-    if (parsed.necessary !== true || parsed.version !== 1) return null;
+    if (parsed.necessary !== true || parsed.version !== 2) return null;
 
+    const at = Date.parse(parsed.decidedAt ?? '');
+    if (!Number.isFinite(at) || at > Date.now() || Date.now() - at > 180 * 86400000) return null;
     return {
       necessary: true,
       analytics: parsed.analytics === true,
@@ -39,7 +41,7 @@ export function readConsent(): ConsentState | null {
         typeof parsed.decidedAt === "string"
           ? parsed.decidedAt
           : new Date().toISOString(),
-      version: 1,
+      version: 2,
     };
   } catch {
     return null;

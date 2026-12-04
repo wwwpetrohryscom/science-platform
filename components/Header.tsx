@@ -23,11 +23,11 @@ export function Header({ locale }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink-line bg-white/85 backdrop-blur supports-[backdrop-filter]:bg-white/70">
-      <div className="container-page flex h-16 items-center justify-between gap-6">
+      <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-6">
         <Link
           href={localizedPath(locale, "/")}
           aria-label={`${t("site.name")} — ${t("nav.home")}`}
-          className="flex items-center gap-2 font-serif text-lg font-semibold tracking-tight text-ink hover:text-primary-700"
+          className="flex items-center gap-2 font-serif text-base font-semibold sm:text-lg tracking-tight text-ink hover:text-primary-700"
         >
           <Logo />
           <span>{t("site.name")}</span>
@@ -58,7 +58,7 @@ export function Header({ locale }: HeaderProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           <Link
             href={localizedPath(locale, "/search")}
             aria-label={t("search.label")}
