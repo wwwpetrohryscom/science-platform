@@ -167,3 +167,6 @@
     @apply pr-0;
   }
 }
+
+/* The existing localized CMP remains the one visible consent controller. */
+#wmid-consent-wm_2e43kf5u8ntbtlvn { display: none !important; }

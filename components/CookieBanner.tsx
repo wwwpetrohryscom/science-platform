@@ -11,6 +11,8 @@ import {
   type ConsentState,
 } from "@/lib/consent";
 
+import { syncWebmasterID, removeWebmasterID, privacyOptOut } from "@/lib/webmasterid";
+
 type BannerView = "summary" | "customize";
 
 declare global {
@@ -132,6 +134,7 @@ export function CookieBanner({ strings }: { strings: CookieStrings }) {
   const pathname = usePathname();
   const [consent, setConsent] = useState<ConsentState | null>(null);
   const [ready, setReady] = useState(false);
+  const [preferencesOpen, setPreferencesOpen] = useState(false);
   const [view, setView] = useState<BannerView>("summary");
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
 
@@ -144,14 +147,37 @@ export function CookieBanner({ strings }: { strings: CookieStrings }) {
   }, []);
 
   const decide = (analytics: boolean) => {
-    const next = createConsentState(analytics);
+    const next = createConsentState(analytics && !privacyOptOut());
     saveConsent(next);
     setConsent(next);
-    setAnalyticsEnabled(analytics);
+    setAnalyticsEnabled(next.analytics);
+    setPreferencesOpen(false);
+    if (!next.analytics) {
+      removeWebmasterID(document);
+      if (consent?.analytics && readConsent()?.analytics === false) window.location.reload();
+    }
   };
 
-  const showBanner = ready && consent === null;
-  const loadAnalytics = ready && analyticsEnabled && GOOGLE_ANALYTICS_ID !== "";
+  useEffect(() => {
+    if (!ready) return;
+    syncWebmasterID(document, consent?.analytics === true);
+  }, [ready, consent]);
+
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== 'ecosciencehub.cookie-consent.v1') return;
+      const next = readConsent();
+      if (!next?.analytics) removeWebmasterID(document);
+      setConsent(next);
+      setAnalyticsEnabled(next?.analytics ?? false);
+      if (consent?.analytics && !next?.analytics) window.location.reload();
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [consent]);
+
+  const showBanner = ready && (consent === null || preferencesOpen);
+  const loadAnalytics = ready && consent?.analytics === true && !privacyOptOut() && GOOGLE_ANALYTICS_ID !== "";
 
   useEffect(() => {
     if (!loadAnalytics) return;
@@ -164,6 +190,7 @@ export function CookieBanner({ strings }: { strings: CookieStrings }) {
 
   return (
     <>
+      {ready && !showBanner && <button type="button" className="fixed bottom-3 left-3 z-50 max-w-[calc(100vw-24px)] rounded border border-ink-line bg-white px-3 py-2 text-sm" onClick={() => setPreferencesOpen(true)}>{strings.title}</button>}
       {showBanner && (
         <section
           aria-label={strings.aria}
@@ -246,7 +273,7 @@ export function CookieBanner({ strings }: { strings: CookieStrings }) {
               <button
                 type="button"
                 onClick={() => decide(true)}
-                className="btn-primary whitespace-nowrap"
+                className="btn-outline whitespace-nowrap"
               >
                 {strings.accept}
               </button>

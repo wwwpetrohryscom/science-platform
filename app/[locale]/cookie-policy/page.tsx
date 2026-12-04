@@ -15,6 +15,7 @@ type Props = { params: { locale: string } };
 export function generateMetadata({ params }: Props): Metadata {
   if (!isLocale(params.locale)) return {};
   return buildMetadata({
+    updatedDate: "2026-12-04",
     title: "Cookie Policy",
     description:
       "Cookie Policy for EcoScienceHub, including necessary storage, optional analytics, consent controls, and GDPR-related cookie information.",
@@ -47,10 +48,33 @@ export default function CookiePolicyPage({ params }: Props) {
             and optional analytics cookies or similar technologies.
           </p>
           <p className="mt-4 text-sm text-ink-subtle">
-            Last updated: May 2, 2026
+            Last updated: December 4, 2026
           </p>
 
           <div className="prose-article mt-12">
+            <h2>Optional WebmasterID measurement</h2>
+            <p>
+              WebmasterID loads only after you explicitly allow analytics in this
+              site’s existing privacy choices. It measures page visits,
+              interactions and visible active-time intervals. DNT and Global
+              Privacy Control disable collection. Reopen privacy choices using
+              the persistent button at the bottom of every page to withdraw.
+              Withdrawal disables collection, clears the analytics identifiers
+              and pending delivery, and reloads the document.
+            </p>
+            <p>
+              Necessary choices remain on this origin for up to 180 days in
+              ecosciencehub.cookie-consent.v1 and, after analytics has been
+              enabled, wmid:consent:v1:wm_2e43kf5u8ntbtlvn. They are shared
+              across this site’s languages and are not copied to other domains.
+              Only after consent, WebmasterID uses wmid:av:v1 in localStorage,
+              wmid:as:v1 and wmid:as:last:v1 in sessionStorage, and may use
+              wmid_pending_conversions_v1 for pending browser conversion delivery.
+              This integration does not set advertising cookies. Compatible SDK
+              updates arrive centrally on later document loads, subject to caching.
+              Data already received is not erased by changing this browser choice.
+            </p>
+
             <h2>Data Controller</h2>
             <p>
               The data controller is HELPERG LLC. Contact:
@@ -73,8 +97,8 @@ export default function CookiePolicyPage({ params }: Props) {
             <h3>Analytics</h3>
             <p>
               Analytics is optional and disabled by default. If you accept
-              analytics cookies, EcoScienceHub may load a Google Analytics
-              placeholder script to measure aggregate traffic and content usage.
+              analytics, EcoScienceHub loads WebmasterID. Google Analytics is also
+              loaded only when a measurement property is configured.
             </p>
 
             <h2>Consent Behavior</h2>
@@ -90,9 +114,8 @@ export default function CookiePolicyPage({ params }: Props) {
 
             <h2>Managing Your Choice</h2>
             <p>
-              You can change your preference by clearing site data in your
-              browser and revisiting the website. A future account or preference
-              center may provide a direct reset control.
+              You can change your preference at any time using the persistent
+              privacy-choice button at the bottom of every page.
             </p>
 
             <h2>Data Processed Through Analytics</h2>
